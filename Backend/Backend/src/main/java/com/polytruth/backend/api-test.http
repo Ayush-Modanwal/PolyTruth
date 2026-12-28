@@ -1,0 +1,8 @@
+### Test the News Analysis API
+POST http://localhost:8080/api/news/verify
+Content-Type: application/json
+
+{
+  "content": "The government has announced free electricity for everyone starting tomorrow.",
+  "language": "en"
+}

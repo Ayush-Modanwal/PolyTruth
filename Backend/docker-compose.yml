@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # Python Container
+  ml_service:
+    build: ./ml_service
+    ports:
+      - "5000:5000"
+    networks:
+      - polytruth-net
+
+  # Java Container
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - ml_service
+    environment:
+      # This tells Java to talk to the container named 'ml_service'
+      - PYTHON_API_URL=http://ml_service:5000/predict
+    networks:
+      - polytruth-net
+
+networks:
+  polytruth-net:
+    driver: bridge
